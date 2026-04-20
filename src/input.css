@@ -1,0 +1,61 @@
+@import "tailwindcss";
+
+@theme {
+  --color-recipe-red: #c21524;
+  --color-recipe-pink: #edbc18;
+  --color-recipe-brown: #9d6934;
+  --color-recipe-cream: #f1deaf;
+}
+
+.body {
+  @apply bg-slate-50;
+}
+
+.footer {
+  @apply flex flex-row justify-between items-center w-full h-fit p-5 text-lg bg-recipe-red text-recipe-cream sticky top-0 right-0;
+}
+
+.list-footer {
+  @apply flex gap-5;
+}
+
+.home {
+  @apply flex flex-col p-10 justify-center;
+}
+
+.h2 {
+  @apply text-center text-3xl font-bold;
+}
+
+#category-container {
+  @apply overflow-hidden w-full;
+}
+
+#category-wrapper {
+  @apply p-5 flex gap-10 items-center h-57 transition-transform duration-300;
+}
+.category {
+  @apply w-52 h-44 bg-recipe-cream shadow-md rounded-2xl p-5 shrink-0 font-bold text-center flex flex-col gap-2;
+}
+
+.category-title:hover {
+  @apply scale-105;
+}
+
+.category-title {
+  @apply text-recipe-red text-lg font-bold cursor-pointer  ease-in-out transition-all duration-300;
+}
+
+.category-slider {
+  @apply flex flex-row gap-5 p-10;
+}
+
+.icons {
+  @apply cursor-pointer;
+}
+
+.slide-right {
+}
+
+.slider-left {
+}

@@ -1,0 +1,43 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link href="src/output.css" rel="stylesheet" />
+  </head>
+  <body class="body">
+    <footer class="footer">
+      <h1 class="font-bold text-3xl">RecipeApp</h1>
+      <nav>
+        <ul class="list-footer">
+          <li><a href="#home" class="anchor-footer">Home</a></li>
+          <li><a href="#food" class="anchor-footer">Food</a></li>
+          <li><a class="anchor-footer">Beverage</a></li>
+          <li><a class="anchor-footer">Article</a></li>
+        </ul>
+      </nav>
+      <form>
+        <input id="search" type="search" placeholder="Find Your Recipe!" />
+      </form>
+    </footer>
+    <section id="home" class="home">
+      <h2 class="h2">Recipe Category</h2>
+      <div class="category-slider">
+        <img
+          id="left-category-slider"
+          class="icons"
+          src="src/icons/chevron-left.svg"
+        />
+        <div id="category-container" class="category-container">
+          <div id="category-wrapper"></div>
+        </div>
+        <img
+          id="right-category-slider"
+          class="icons"
+          src="src/icons/chevron-right.svg"
+        />
+      </div>
+    </section>
+    <script src="src/script.js"></script>
+  </body>
+</html>
