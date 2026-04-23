@@ -16,7 +16,7 @@
 }
 
 .list-footer {
-  @apply flex gap-5;
+  @apply hidden md:flex gap-5;
 }
 
 .home {
@@ -34,8 +34,9 @@
 #category-wrapper {
   @apply p-5 flex gap-10 items-center h-57 transition-transform duration-300;
 }
+
 .category {
-  @apply w-52 h-44 bg-recipe-cream shadow-md rounded-2xl p-5 shrink-0 font-bold text-center flex flex-col gap-2;
+  @apply w-40 md:w-52 h-44 bg-recipe-cream shadow-md rounded-2xl p-5 shrink-0 font-bold text-center flex flex-col gap-2;
 }
 
 .category-title:hover {
@@ -58,4 +59,64 @@
 }
 
 .slider-left {
+}
+
+#search-section {
+  @apply flex flex-col gap-5 p-10 justify-center items-center overflow-hidden;
+}
+
+.label {
+  @apply text-2xl font-bold;
+}
+
+#search {
+  @apply w-60 p-3 border rounded-md shadow-md;
+}
+
+#search-button {
+  @apply text-xl cursor-pointer;
+}
+
+#search-result-container {
+  @apply flex flex-row flex-wrap gap-10 p-10 h-fit justify-center;
+}
+
+.search-result {
+  @apply w-60 h-72 pt-0 pr-0 pl-0 bg-recipe-cream pb-13 rounded-md shadow-lg;
+}
+
+.image-search {
+  @apply w-full h-3/5 object-cover mx-0 mt-0 block rounded-md;
+}
+
+.recipe-title-wrapper {
+  @apply flex flex-col justify-center items-center gap-2 p-2 text-lg font-bold text-recipe-red;
+}
+
+.recipe-title {
+  @apply text-xl;
+}
+
+.get-recipe {
+  @apply bg-recipe-red text-recipe-pink text-sm font-semibold p-1.25 cursor-pointer rounded-md ease-in-out transition-all duration-300 mt-2;
+}
+
+.get-recipe:hover {
+  @apply scale-105;
+}
+
+.get-recipe:active {
+  @apply text-slate-50;
+}
+
+.meal-area {
+  @apply text-sm font-semibold;
+}
+
+.category-result {
+  @apply text-sm font-semibold underline underline-offset-4;
+}
+
+#search-load-more {
+  @apply bg-recipe-red text-recipe-pink text-xl p-2 rounded-md shadow-md cursor-pointer;
 }

@@ -16,10 +16,19 @@
           <li><a class="anchor-footer">Article</a></li>
         </ul>
       </nav>
-      <form>
-        <input id="search" type="search" placeholder="Find Your Recipe!" />
-      </form>
     </footer>
+    <section id="search-section">
+      <form class="flex flex-col gap-5 justify-center items-center">
+        <label class="label" for="search">Search Recipe By Name</label>
+        <div>
+          <input id="search" type="search" placeholder="Find Your Recipe!" />
+          <button id="search-button"><img src="src/icons/search.svg"/></button>
+        </div>
+      </form>
+      <div id="search-result-container">
+      </div>
+      <button id="search-load-more">Load More</button>
+    </section>
     <section id="home" class="home">
       <h2 class="h2">Recipe Category</h2>
       <div class="category-slider">
