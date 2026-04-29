@@ -9,6 +9,7 @@
       "Courier New", monospace;
     --color-slate-50: oklch(98.4% 0.003 247.858);
     --spacing: 0.25rem;
+    --container-xl: 36rem;
     --text-sm: 0.875rem;
     --text-sm--line-height: calc(1.25 / 0.875);
     --text-lg: 1.125rem;
@@ -197,8 +198,17 @@
   .justify-center {
     justify-content: center;
   }
+  .gap-2 {
+    gap: calc(var(--spacing) * 2);
+  }
   .gap-5 {
     gap: calc(var(--spacing) * 5);
+  }
+  .p-5 {
+    padding: calc(var(--spacing) * 5);
+  }
+  .text-center {
+    text-align: center;
   }
   .text-3xl {
     font-size: var(--text-3xl);
@@ -208,11 +218,17 @@
     --tw-font-weight: var(--font-weight-bold);
     font-weight: var(--font-weight-bold);
   }
+  .underline {
+    text-decoration-line: underline;
+  }
+  .underline-offset-4 {
+    text-underline-offset: 4px;
+  }
 }
 .body {
   background-color: var(--color-slate-50);
 }
-.footer {
+.header {
   position: sticky;
   top: calc(var(--spacing) * 0);
   right: calc(var(--spacing) * 0);
@@ -227,6 +243,21 @@
   font-size: var(--text-lg);
   line-height: var(--tw-leading, var(--text-lg--line-height));
   color: var(--color-recipe-cream);
+}
+.header, .footer {
+  height: fit-content;
+  width: 100%;
+  background-color: var(--color-recipe-red);
+  padding: calc(var(--spacing) * 5);
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading, var(--text-lg--line-height));
+  color: var(--color-recipe-cream);
+}
+.footer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
 }
 .list-footer {
   display: none;
@@ -329,13 +360,16 @@
   font-weight: var(--font-weight-bold);
 }
 #search {
-  width: calc(var(--spacing) * 60);
+  width: calc(var(--spacing) * 52);
   border-radius: var(--radius-md);
   border-style: var(--tw-border-style);
   border-width: 1px;
   padding: calc(var(--spacing) * 3);
   --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  @media (width >= 48rem) {
+    width: calc(var(--spacing) * 96);
+  }
 }
 #search-button {
   cursor: pointer;
@@ -441,6 +475,52 @@
   color: var(--color-recipe-pink);
   --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
   box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+}
+.recipe-data {
+  display: flex;
+  width: calc(var(--spacing) * 80);
+  flex-direction: column;
+  gap: calc(var(--spacing) * 5);
+  border-radius: var(--radius-md);
+  background-color: var(--color-recipe-cream);
+  padding: calc(var(--spacing) * 10);
+  padding-top: calc(var(--spacing) * 0);
+  padding-right: calc(var(--spacing) * 0);
+  padding-left: calc(var(--spacing) * 0);
+  --tw-shadow: 0 4px 6px -1px var(--tw-shadow-color, rgb(0 0 0 / 0.1)), 0 2px 4px -2px var(--tw-shadow-color, rgb(0 0 0 / 0.1));
+  box-shadow: var(--tw-inset-shadow), var(--tw-inset-ring-shadow), var(--tw-ring-offset-shadow), var(--tw-ring-shadow), var(--tw-shadow);
+  @media (width >= 48rem) {
+    width: var(--container-xl);
+  }
+}
+.recipe-title {
+  text-align: center;
+  font-size: var(--text-2xl);
+  line-height: var(--tw-leading, var(--text-2xl--line-height));
+  --tw-font-weight: var(--font-weight-bold);
+  font-weight: var(--font-weight-bold);
+  color: var(--color-recipe-red);
+}
+.result-image {
+  margin-inline: calc(var(--spacing) * 0);
+  margin-top: calc(var(--spacing) * 0);
+  display: block;
+  height: calc(var(--spacing) * 72);
+  width: 100%;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+}
+.ingredients-wrapper, .how-to-cook-wrapper {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--spacing) * 1);
+  padding: calc(var(--spacing) * 10);
+  text-align: justify;
+  font-size: var(--text-lg);
+  line-height: var(--tw-leading, var(--text-lg--line-height));
+  --tw-font-weight: var(--font-weight-semibold);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-recipe-red);
 }
 @property --tw-rotate-x {
   syntax: "*";

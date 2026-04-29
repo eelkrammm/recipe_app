@@ -11,8 +11,17 @@
   @apply bg-slate-50;
 }
 
-.footer {
+.header {
   @apply flex flex-row justify-between items-center w-full h-fit p-5 text-lg bg-recipe-red text-recipe-cream sticky top-0 right-0;
+}
+
+.header,
+.footer {
+  @apply w-full h-fit p-5 text-lg bg-recipe-red text-recipe-cream;
+}
+
+.footer {
+  @apply flex flex-col justify-center items-center;
 }
 
 .list-footer {
@@ -70,7 +79,7 @@
 }
 
 #search {
-  @apply w-60 p-3 border rounded-md shadow-md;
+  @apply w-52 md:w-96 p-3 border rounded-md shadow-md;
 }
 
 #search-button {
@@ -119,4 +128,21 @@
 
 #search-load-more {
   @apply bg-recipe-red text-recipe-pink text-xl p-2 rounded-md shadow-md cursor-pointer;
+}
+
+.recipe-data {
+  @apply w-80 md:w-xl bg-recipe-cream p-10 rounded-md shadow-md flex flex-col gap-5 pt-0 pr-0 pl-0;
+}
+
+.recipe-title {
+  @apply text-center font-bold text-2xl text-recipe-red;
+}
+
+.result-image {
+  @apply w-full h-72 object-cover mx-0 mt-0 block rounded-md;
+}
+
+.ingredients-wrapper,
+.how-to-cook-wrapper {
+  @apply text-justify flex flex-col gap-1 text-lg font-semibold text-recipe-red p-10;
 }

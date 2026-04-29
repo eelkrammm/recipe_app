@@ -6,7 +6,7 @@
     <link href="src/output.css" rel="stylesheet" />
   </head>
   <body class="body">
-    <footer class="footer">
+    <footer class="header">
       <h1 class="font-bold text-3xl">RecipeApp</h1>
       <nav>
         <ul class="list-footer">
@@ -22,12 +22,12 @@
         <label class="label" for="search">Search Recipe By Name</label>
         <div>
           <input id="search" type="search" placeholder="Find Your Recipe!" />
-          <button id="search-button"><img src="src/icons/search.svg"/></button>
+          <button id="search-button"><img src="src/icons/search.svg" /></button>
         </div>
       </form>
-      <div id="search-result-container">
-      </div>
+      <div id="search-result-container"></div>
       <button id="search-load-more">Load More</button>
+      <div id="recipe-result"></div>
     </section>
     <section id="home" class="home">
       <h2 class="h2">Recipe Category</h2>
@@ -47,6 +47,26 @@
         />
       </div>
     </section>
+    <footer
+      class="footer flex flex-col justify-center items-center text-center p-5 gap-2"
+    >
+      <p>
+        © 2026 RecipeApp. Built by Adinda Puja Puspita for learning and
+        portfolio purposes.
+      </p>
+
+      <p>
+        Recipe data provided by
+        <a
+          href="https://www.themealdb.com/api.php"
+          target="_blank"
+          class="anchor-footer"
+        >
+          TheMealDB API
+        </a>
+      </p>
+    </footer>
+
     <script src="src/script.js"></script>
   </body>
 </html>

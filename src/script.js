@@ -9,7 +9,7 @@ const searchResultContainer = document.getElementById(
   "search-result-container",
 );
 const loadMoreSearchButton = document.getElementById("search-load-more");
-
+const recipeResult = document.getElementById("recipe-result");
 async function getCategoryData() {
   try {
     const response = await fetch(
@@ -89,13 +89,68 @@ async function renderSearchData() {
         <div class="recipe-title-wrapper"><p class="recipe-title">${item.strMeal}</p>
         <p class="meal-area">${item.strArea}</p>
         <p class="category-result">${item.strCategory}</p>
-        <button class="get-recipe">Get Recipe</button>
+        <button id=${item.idMeal} class="get-recipe"><a href="#recipe-result">Get Recipe</a></button>
         </div></div>
         `;
   });
   searchResultContainer.innerHTML = ` `;
   searchResultContainer.innerHTML =
     searchResultContainerInnerHTMLArray.join("");
+
+  const getRecipeButton = document.querySelectorAll(".get-recipe");
+
+  getRecipeButton.forEach((item) => {
+    item.addEventListener("click", async function getRecipe() {
+      const res = await getRecipeData(item.id);
+      const data = res.meals[0];
+      renderRecipeData(data);
+      console.log(data);
+    });
+  });
+}
+
+async function getRecipeData(id) {
+  try {
+    const res = await fetch(
+      `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
+    );
+    const data = await res.json();
+    return data;
+  } catch (err) {
+    console.log(err);
+    alert("Something went wrong, please try again later.");
+  }
+}
+
+async function renderRecipeData(data) {
+  let ingredientsArray = [];
+  for (let i = 1; i <= 19; i++) {
+    if (data[`strIngredient${i}`] === "") {
+      break;
+    }
+    ingredientsArray.push(`
+      <div>
+      <span>${data[`strIngredient${i}`]}</span>
+      <span>${data[`strMeasure${i}`]}</span>
+      </div>`);
+  }
+  const ingredients = ingredientsArray.join("");
+
+  const innerHTML = `<div id=${data.idMeal} class="recipe-data">
+<img src="${data.strMealThumb}" alt="strMeal" class="result-image" />
+<p class="recipe-title" >${data.strMeal}</p>
+<div class="ingredients-how-to-cook-wrapper">
+<div class="ingredients-wrapper">
+<p class="font-bold underline underline-offset-4">Ingredients</p>
+${ingredients}</div>
+<div class="how-to-cook-wrapper">
+<p class="font-bold underline underline-offset-4">Instructions</p>
+<p>${data.strInstructions}</p>
+</div>
+</div>
+
+</div>`;
+recipeResult.innerHTML = innerHTML;
 }
 
 document.addEventListener("DOMContentLoaded", renderSearchData);
@@ -107,24 +162,3 @@ loadMoreSearchButton.addEventListener("click", () => {
   visibleCount += 5;
   renderSearchData();
 });
-
-async function getRecipe(e) {
-  try {
-    if (e.target.classList.contains("get-recipe")) {
-      const parent = e.target.closest(".search-result");
-      const id = parent.id;
-      const res = await fetch(
-        `https://www.themealdb.com/api/json/v1/1/lookup.php?i=${id}`,
-      );
-      const data = await res.json();
-      console.log(data);
-      return data;
-      
-    }
-  } catch (err) {
-    console.log(err);
-    alert("Something went wrong, please try again later.");
-  }
-}
-
-document.addEventListener("click", getRecipe);
